@@ -2,7 +2,7 @@
 
 Infrastructure personnelle : réseau segmenté, hyperviseur chiffré, coffre de secrets et PKI interne, supervision, détection d'intrusion, sauvegardes testées par restauration. Tout est décrit en Ansible et se reconstruit à partir du dépôt.
 
-[![CI](https://img.shields.io/badge/CI-GitHub%20Actions-24292f?logo=githubactions&logoColor=white)](.github/workflows/ci.yml)
+[![CI](https://github.com/Spartan-John-117/HomeLab/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Spartan-John-117/HomeLab/actions/workflows/ci.yml)
 ![Ansible](https://img.shields.io/badge/Ansible-EE0000?logo=ansible&logoColor=white)
 ![Proxmox](https://img.shields.io/badge/Proxmox%20VE-E57000?logo=proxmox&logoColor=white)
 ![OPNsense](https://img.shields.io/badge/OPNsense-D94F00?logo=opnsense&logoColor=white)
