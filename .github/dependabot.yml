@@ -1,0 +1,8 @@
+# Mises à jour des actions épinglées par empreinte dans .github/workflows/.
+# Dependabot ouvre une pull request avec la nouvelle empreinte et met à jour le commentaire de version.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
