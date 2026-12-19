@@ -1,0 +1,39 @@
+# Contrôles du dépôt public : tests de la démo et liens de la documentation.
+# Aucun déploiement, aucun secret : ce dépôt ne touche à aucune infrastructure.
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  demo:
+    name: Démo matrice de flux
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: demo/flow-matrix
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pytest -q tests
+      - name: Générer les règles et les vérifications
+        run: |
+          python flow_matrix.py rules
+          python flow_matrix.py checks | tail -n 1
+
+  docs:
+    name: Liens internes de la documentation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: --offline --no-progress '**/*.md'
+          fail: true

@@ -1,0 +1,24 @@
+---
+# Plan d'adressage FICTIF du démonstrateur.
+# Chaque zone est un VLAN ; son réseau se déduit de son identifiant : <prefix>.<vlan>.0/24, passerelle en .1.
+# Les hôtes sont désignés par leur rôle : le nom réel d'une machine n'apparaît jamais dans la matrice.
+
+addressing:
+  prefix: "10.80"
+  probe_host: 200            # adresse de la sonde de test dans chaque zone
+  internet_target: example.net   # cible « Internet » des vérifications
+
+zones:
+  - {name: Admin, vlan: 101}
+  - {name: Supervision, vlan: 102}
+  - {name: NAS, vlan: 103}
+  - {name: Media, vlan: 104}
+  - {name: Ingest, vlan: 105}
+  - {name: Guest, vlan: 106}
+
+hosts:
+  - {role: monitoring, zone: Supervision, host: 11}
+  - {role: kdc, zone: NAS, host: 11}
+  - {role: nas, zone: NAS, host: 12}
+  - {role: media_server, zone: Media, host: 11}
+  - {role: ingest, zone: Ingest, host: 11}

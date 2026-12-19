@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 990" width="1200" height="990" role="img" aria-labelledby="title desc">
+<title id="title">Architecture du homelab</title>
+<desc id="desc">Internet, pare-feu OPNsense, switch 802.1Q, serveur Proxmox découpé en zones (Admin, Supervision, Données, Médias, Ingestion), poste d'administration, équipements audio-vidéo, copies externes et serveur hors site prévu (sauvegarde et vidéosurveillance).</desc>
+<style>
+  text{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif}
+  .bg{fill:#ffffff;stroke:#d0d7de}
+  .card{fill:#f6f8fa;stroke:#d0d7de}
+  .white{fill:#ffffff;stroke:#d0d7de}
+  .t{fill:#1f2328} .m{fill:#59636e}
+  .ln{stroke:#8c959f;fill:none} .lnf{fill:#8c959f}
+  .chip{fill:#ffffff;stroke:#d0d7de}
+  .ok{fill:#1a7f37} .wip{fill:#9a6700} .todo{fill:#8c959f}
+  .admin{fill:#ddf4ff;stroke:#54aeff} .admin-t{fill:#0550ae} .admin-s{stroke:#54aeff} .admin-f{fill:#54aeff} .sup{fill:#fbefff;stroke:#c297ff} .sup-t{fill:#6e40c9} .sup-s{stroke:#c297ff} .sup-f{fill:#c297ff} .data{fill:#dafbe1;stroke:#4ac26b} .data-t{fill:#116329} .data-s{stroke:#4ac26b} .data-f{fill:#4ac26b} .media{fill:#fff1e5;stroke:#fb8f44} .media-t{fill:#953800} .media-s{stroke:#fb8f44} .media-f{fill:#fb8f44} .seed{fill:#ffebe9;stroke:#ff8182} .seed-t{fill:#a40e26} .seed-s{stroke:#ff8182} .seed-f{fill:#ff8182} .periph{fill:#f6f8fa;stroke:#afb8c1} .periph-t{fill:#424a53} .periph-s{stroke:#afb8c1} .periph-f{fill:#afb8c1} .vpn{fill:#d8f6f3;stroke:#3fb9a8} .vpn-t{fill:#0b6157} .vpn-s{stroke:#3fb9a8} .vpn-f{fill:#3fb9a8} .fw{fill:#fff8c5;stroke:#d4a72c} .fw-t{fill:#7d4e00} .fw-s{stroke:#d4a72c} .fw-f{fill:#d4a72c}
+  @media (prefers-color-scheme: dark) {
+    .bg{fill:#0d1117;stroke:#30363d}
+    .card{fill:#161b22;stroke:#30363d}
+    .white{fill:#0d1117;stroke:#30363d}
+    .t{fill:#e6edf3} .m{fill:#9198a1}
+    .ln{stroke:#6e7681} .lnf{fill:#6e7681}
+    .chip{fill:#0d1117;stroke:#30363d}
+    .ok{fill:#3fb950} .wip{fill:#d29922} .todo{fill:#6e7681}
+    .admin{fill:#0c2d6b;stroke:#388bfd} .admin-t{fill:#79c0ff} .admin-s{stroke:#388bfd} .admin-f{fill:#388bfd} .sup{fill:#271052;stroke:#8957e5} .sup-t{fill:#d2a8ff} .sup-s{stroke:#8957e5} .sup-f{fill:#8957e5} .data{fill:#04260f;stroke:#2ea043} .data-t{fill:#7ee787} .data-s{stroke:#2ea043} .data-f{fill:#2ea043} .media{fill:#3d1300;stroke:#db6d28} .media-t{fill:#ffa657} .media-s{stroke:#db6d28} .media-f{fill:#db6d28} .seed{fill:#490202;stroke:#da3633} .seed-t{fill:#ff7b72} .seed-s{stroke:#da3633} .seed-f{fill:#da3633} .periph{fill:#21262d;stroke:#6e7681} .periph-t{fill:#c9d1d9} .periph-s{stroke:#6e7681} .periph-f{fill:#6e7681} .vpn{fill:#032a26;stroke:#2aa198} .vpn-t{fill:#7ee0d4} .vpn-s{stroke:#2aa198} .vpn-f{fill:#2aa198} .fw{fill:#2e2400;stroke:#bb8009} .fw-t{fill:#e3b341} .fw-s{stroke:#bb8009} .fw-f{fill:#bb8009}
+  }
+</style>
+<defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0 0 L10 5 L0 10 z" class="lnf"/></marker>
+</defs>
+<rect x="0.5" y="0.5" width="1199" height="989" rx="14" class="bg"/>
+<rect x="40" y="28" width="200" height="64" rx="32" class="periph" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="140.0" y="55" class="periph-t" font-size="14" font-weight="700" text-anchor="middle">Internet</text>
+<text x="140.0" y="75" class="m" font-size="11.5" font-weight="400" text-anchor="middle">un seul port UDP exposé</text>
+<rect x="270" y="28" width="280" height="64" rx="32" class="vpn" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="410.0" y="55" class="vpn-t" font-size="14" font-weight="700" text-anchor="middle">Appareils distants et Wi-Fi</text>
+<text x="410.0" y="75" class="m" font-size="11.5" font-weight="400" text-anchor="middle">WireGuard, une portée par appareil</text>
+<rect x="610" y="28" width="250" height="64" rx="32" class="periph" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="735.0" y="55" class="periph-t" font-size="14" font-weight="700" text-anchor="middle">Contrôle externe</text>
+<text x="735.0" y="75" class="m" font-size="11.5" font-weight="400" text-anchor="middle">battement de la supervision</text>
+<rect x="890" y="28" width="270" height="64" rx="32" class="data" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="1025.0" y="55" class="data-t" font-size="14" font-weight="700" text-anchor="middle">Copie hors site</text>
+<text x="1025.0" y="75" class="m" font-size="11.5" font-weight="400" text-anchor="middle">chiffrée, plusieurs générations</text>
+<rect x="40" y="140" width="560" height="118" rx="12" class="fw" stroke-width="1.2"/>
+<text x="60" y="168" class="fw-t" font-size="16" font-weight="700" text-anchor="start">Pare-feu OPNsense</text>
+<text x="60" y="188" class="m" font-size="12" font-weight="400" text-anchor="start">Piloté par Ansible · règles générées depuis la matrice de flux</text>
+<rect x="60" y="208" width="80" height="22" rx="11.0" class="chip" stroke-width="1"/>
+<text x="100.0" y="223.14" class="m" font-size="11.5" font-weight="500" text-anchor="middle">Zones VLAN</text>
+<rect x="147" y="208" width="112" height="22" rx="11.0" class="chip" stroke-width="1"/>
+<text x="203.0" y="223.14" class="m" font-size="11.5" font-weight="500" text-anchor="middle">deny par défaut</text>
+<rect x="266" y="208" width="73" height="22" rx="11.0" class="chip" stroke-width="1"/>
+<text x="302.5" y="223.14" class="m" font-size="11.5" font-weight="500" text-anchor="middle">WireGuard</text>
+<rect x="346" y="208" width="93" height="22" rx="11.0" class="chip" stroke-width="1"/>
+<text x="392.5" y="223.14" class="m" font-size="11.5" font-weight="500" text-anchor="middle">Suricata IDS</text>
+<rect x="446" y="208" width="106" height="22" rx="11.0" class="chip" stroke-width="1"/>
+<text x="499.0" y="223.14" class="m" font-size="11.5" font-weight="500" text-anchor="middle">Unbound DNSSEC</text>
+<rect x="559" y="208" width="80" height="22" rx="11.0" class="chip" stroke-width="1"/>
+<text x="599.0" y="223.14" class="m" font-size="11.5" font-weight="500" text-anchor="middle">IPv6 coupé</text>
+<rect x="640" y="140" width="520" height="118" rx="12" class="periph" stroke-width="1.2"/>
+<text x="660" y="168" class="t" font-size="16" font-weight="700" text-anchor="start">Switch manageable 802.1Q</text>
+<text x="660" y="188" class="m" font-size="12" font-weight="400" text-anchor="start">Configuration décrite dans le dépôt, vérifiée à la recette</text>
+<rect x="660" y="208" width="131" height="22" rx="11.0" class="chip" stroke-width="1"/>
+<text x="725.5" y="223.14" class="m" font-size="11.5" font-weight="500" text-anchor="middle">isolation de ports</text>
+<rect x="798" y="208" width="80" height="22" rx="11.0" class="chip" stroke-width="1"/>
+<text x="838.0" y="223.14" class="m" font-size="11.5" font-weight="500" text-anchor="middle">limite MAC</text>
+<rect x="885" y="208" width="138" height="22" rx="11.0" class="chip" stroke-width="1"/>
+<text x="954.0" y="223.14" class="m" font-size="11.5" font-weight="500" text-anchor="middle">VLAN de quarantaine</text>
+<path d="M 140 92 L 140 138" class="ln" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M 410 92 L 410 138" class="ln" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<path d="M 600 199 L 638 199" class="ln" stroke-width="3"/>
+<text x="619" y="191" class="m" font-size="10.5" font-weight="600" text-anchor="middle">trunk</text>
+<rect x="40" y="300" width="840" height="470" rx="14" class="card" stroke-width="1.2"/>
+<text x="60" y="328" class="t" font-size="16" font-weight="700" text-anchor="start">Serveur Proxmox VE</text>
+<text x="232" y="328" class="m" font-size="12" font-weight="400" text-anchor="start">· ZFS chiffré, déverrouillage à distance · tout créé par Ansible</text>
+<path d="M 750 258 L 750 298" class="ln" stroke-width="3"/>
+<rect x="56" y="346" width="157" height="404" rx="10" class="admin" stroke-width="1.2"/>
+<text x="66" y="368" class="admin-t" font-size="12" font-weight="700" text-anchor="start">Admin</text>
+<rect x="63" y="380" width="143" height="75" rx="8" class="white" stroke-width="1"/>
+<rect x="63" y="380" width="4" height="75" rx="2" class="admin-f"/>
+<text x="77" y="400" class="t" font-size="13" font-weight="600" text-anchor="start">OpenBao</text>
+<rect x="173.2" y="388" width="24.8" height="17" rx="8.5" class="admin" stroke-width="1"/>
+<text x="185.6" y="400.5" class="admin-t" font-size="10" font-weight="700" text-anchor="middle">VM</text>
+<text x="77" y="418" class="m" font-size="11.5" font-weight="400" text-anchor="start">Secrets d'Ansible</text>
+<text x="77" y="433" class="m" font-size="11.5" font-weight="400" text-anchor="start">PKI interne (ACME)</text>
+<text x="77" y="448" class="m" font-size="11.5" font-weight="400" text-anchor="start">Shamir 2 parts sur 3</text>
+<rect x="221" y="346" width="157" height="404" rx="10" class="sup" stroke-width="1.2"/>
+<text x="231" y="368" class="sup-t" font-size="12" font-weight="700" text-anchor="start">Supervision</text>
+<rect x="228" y="380" width="143" height="75" rx="8" class="white" stroke-width="1"/>
+<rect x="228" y="380" width="4" height="75" rx="2" class="sup-f"/>
+<text x="242" y="400" class="t" font-size="13" font-weight="600" text-anchor="start">Supervision</text>
+<rect x="338.2" y="388" width="24.8" height="17" rx="8.5" class="sup" stroke-width="1"/>
+<text x="350.6" y="400.5" class="sup-t" font-size="10" font-weight="700" text-anchor="middle">VM</text>
+<text x="242" y="418" class="m" font-size="11.5" font-weight="400" text-anchor="start">Prometheus, Loki</text>
+<text x="242" y="433" class="m" font-size="11.5" font-weight="400" text-anchor="start">Alertmanager</text>
+<text x="242" y="448" class="m" font-size="11.5" font-weight="400" text-anchor="start">Grafana, ntfy</text>
+<rect x="228" y="463" width="143" height="75" rx="8" class="white" stroke-width="1"/>
+<rect x="228" y="463" width="4" height="75" rx="2" class="sup-f"/>
+<text x="242" y="483" class="t" font-size="13" font-weight="600" text-anchor="start">Wazuh</text>
+<rect x="338.2" y="471" width="24.8" height="17" rx="8.5" class="sup" stroke-width="1"/>
+<text x="350.6" y="483.5" class="sup-t" font-size="10" font-weight="700" text-anchor="middle">VM</text>
+<text x="242" y="501" class="m" font-size="11.5" font-weight="400" text-anchor="start">Intégrité des fichiers</text>
+<text x="242" y="516" class="m" font-size="11.5" font-weight="400" text-anchor="start">Audit, vulnérabilités</text>
+<text x="242" y="531" class="m" font-size="11.5" font-weight="400" text-anchor="start">CIS (SCA)</text>
+<rect x="386" y="346" width="157" height="404" rx="10" class="data" stroke-width="1.2"/>
+<text x="396" y="368" class="data-t" font-size="12" font-weight="700" text-anchor="start">Données</text>
+<rect x="393" y="380" width="143" height="75" rx="8" class="white" stroke-width="1"/>
+<rect x="393" y="380" width="4" height="75" rx="2" class="data-f"/>
+<text x="407" y="400" class="t" font-size="13" font-weight="600" text-anchor="start">NAS</text>
+<rect x="503.2" y="388" width="24.8" height="17" rx="8.5" class="data" stroke-width="1"/>
+<text x="515.6" y="400.5" class="data-t" font-size="10" font-weight="700" text-anchor="middle">VM</text>
+<text x="407" y="418" class="m" font-size="11.5" font-weight="400" text-anchor="start">mergerfs sur btrfs</text>
+<text x="407" y="433" class="m" font-size="11.5" font-weight="400" text-anchor="start">NFSv4 sec=krb5p</text>
+<text x="407" y="448" class="m" font-size="11.5" font-weight="400" text-anchor="start">Instantanés RO</text>
+<rect x="393" y="463" width="143" height="60" rx="8" class="white" stroke-width="1"/>
+<rect x="393" y="463" width="4" height="60" rx="2" class="data-f"/>
+<text x="407" y="483" class="t" font-size="13" font-weight="600" text-anchor="start">KDC</text>
+<rect x="503.2" y="471" width="24.8" height="17" rx="8.5" class="data" stroke-width="1"/>
+<text x="515.6" y="483.5" class="data-t" font-size="10" font-weight="700" text-anchor="middle">VM</text>
+<text x="407" y="501" class="m" font-size="11.5" font-weight="400" text-anchor="start">MIT Kerberos</text>
+<text x="407" y="516" class="m" font-size="11.5" font-weight="400" text-anchor="start">Clé maîtresse isolée</text>
+<rect x="393" y="531" width="143" height="75" rx="8" class="white" stroke-width="1"/>
+<rect x="393" y="531" width="4" height="75" rx="2" class="data-f"/>
+<text x="407" y="551" class="t" font-size="13" font-weight="600" text-anchor="start">Sauvegardes</text>
+<rect x="503.2" y="539" width="24.8" height="17" rx="8.5" class="data" stroke-width="1"/>
+<text x="515.6" y="551.5" class="data-t" font-size="10" font-weight="700" text-anchor="middle">VM</text>
+<text x="407" y="569" class="m" font-size="11.5" font-weight="400" text-anchor="start">d'appareils tiers</text>
+<text x="407" y="584" class="m" font-size="11.5" font-weight="400" text-anchor="start">restic append-only</text>
+<text x="407" y="599" class="m" font-size="11.5" font-weight="400" text-anchor="start">isolée, sans sortie</text>
+<rect x="551" y="346" width="157" height="404" rx="10" class="seed" stroke-width="1.2"/>
+<text x="561" y="368" class="seed-t" font-size="12" font-weight="700" text-anchor="start">Ingestion</text>
+<rect x="558" y="380" width="143" height="75" rx="8" class="white" stroke-width="1"/>
+<rect x="558" y="380" width="4" height="75" rx="2" class="seed-f"/>
+<text x="572" y="400" class="t" font-size="13" font-weight="600" text-anchor="start">Ingestion</text>
+<rect x="668.2" y="388" width="24.8" height="17" rx="8.5" class="seed" stroke-width="1"/>
+<text x="680.6" y="400.5" class="seed-t" font-size="10" font-weight="700" text-anchor="middle">VM</text>
+<text x="572" y="418" class="m" font-size="11.5" font-weight="400" text-anchor="start">Contenus entrants</text>
+<text x="572" y="433" class="m" font-size="11.5" font-weight="400" text-anchor="start">Sortie par tunnel</text>
+<text x="572" y="448" class="m" font-size="11.5" font-weight="400" text-anchor="start">Traefik, TLS interne</text>
+<rect x="716" y="346" width="157" height="404" rx="10" class="media" stroke-width="1.2"/>
+<text x="726" y="368" class="media-t" font-size="12" font-weight="700" text-anchor="start">Médias</text>
+<rect x="723" y="380" width="143" height="60" rx="8" class="white" stroke-width="1"/>
+<rect x="723" y="380" width="4" height="60" rx="2" class="media-f"/>
+<text x="737" y="400" class="t" font-size="13" font-weight="600" text-anchor="start">Jellyfin</text>
+<rect x="826.8" y="388" width="31.200000000000003" height="17" rx="8.5" class="media" stroke-width="1"/>
+<text x="842.4" y="400.5" class="media-t" font-size="10" font-weight="700" text-anchor="middle">LXC</text>
+<text x="737" y="418" class="m" font-size="11.5" font-weight="400" text-anchor="start">Transcodage QSV</text>
+<text x="737" y="433" class="m" font-size="11.5" font-weight="400" text-anchor="start">Let's Encrypt</text>
+<rect x="723" y="448" width="143" height="45" rx="8" class="white" stroke-width="1"/>
+<rect x="723" y="448" width="4" height="45" rx="2" class="media-f"/>
+<text x="737" y="468" class="t" font-size="13" font-weight="600" text-anchor="start">Seerr</text>
+<rect x="826.8" y="456" width="31.200000000000003" height="17" rx="8.5" class="media" stroke-width="1"/>
+<text x="842.4" y="468.5" class="media-t" font-size="10" font-weight="700" text-anchor="middle">LXC</text>
+<text x="737" y="486" class="m" font-size="11.5" font-weight="400" text-anchor="start">Demandes d'ajout</text>
+<rect x="723" y="501" width="143" height="60" rx="8" class="white" stroke-width="1"/>
+<rect x="723" y="501" width="4" height="60" rx="2" class="media-f"/>
+<text x="737" y="521" class="t" font-size="13" font-weight="600" text-anchor="start">Kodi</text>
+<rect x="826.8" y="509" width="31.200000000000003" height="17" rx="8.5" class="media" stroke-width="1"/>
+<text x="842.4" y="521.5" class="media-t" font-size="10" font-weight="700" text-anchor="middle">LXC</text>
+<text x="737" y="539" class="m" font-size="11.5" font-weight="400" text-anchor="start">Sortie HDMI 4K60</text>
+<text x="737" y="554" class="m" font-size="11.5" font-weight="400" text-anchor="start">Décodage matériel</text>
+<rect x="393" y="694" width="143" height="46" rx="8" class="white" stroke-width="1"/>
+<text x="403" y="713" class="t" font-size="12" font-weight="600" text-anchor="start">Disques de données</text>
+<text x="403" y="730" class="m" font-size="11" font-weight="400" text-anchor="start">bruts, par ID stable</text>
+<rect x="723" y="694" width="143" height="46" rx="8" class="white" stroke-width="1"/>
+<text x="733" y="713" class="t" font-size="12" font-weight="600" text-anchor="start">iGPU partagé</text>
+<text x="733" y="730" class="m" font-size="11" font-weight="400" text-anchor="start">accès minimal par service</text>
+<rect x="912" y="300" width="248" height="134" rx="12" class="admin" stroke-width="1.2"/>
+<text x="926" y="324" class="admin-t" font-size="14" font-weight="700" text-anchor="start">Poste d'administration</text>
+<text x="926" y="344" class="m" font-size="12" font-weight="400" text-anchor="start">VLAN Admin · clés FIDO2 (SSH, sudo)</text>
+<text x="926" y="360" class="m" font-size="12" font-weight="400" text-anchor="start">Ansible + dépôt Git</text>
+<text x="926" y="376" class="m" font-size="12" font-weight="400" text-anchor="start">Proxmox Backup Server (VM)</text>
+<text x="926" y="392" class="m" font-size="12" font-weight="400" text-anchor="start">sauvegarde opportuniste</text>
+<rect x="912" y="454" width="248" height="90" rx="12" class="periph" stroke-width="1.2"/>
+<text x="926" y="478" class="periph-t" font-size="14" font-weight="700" text-anchor="start">Audio-vidéo</text>
+<text x="926" y="498" class="m" font-size="12" font-weight="400" text-anchor="start">Vidéoprojecteur 4K</text>
+<text x="926" y="514" class="m" font-size="12" font-weight="400" text-anchor="start">Home cinéma</text>
+<rect x="912" y="564" width="248" height="74" rx="12" class="periph" stroke-width="1.2"/>
+<text x="926" y="588" class="periph-t" font-size="14" font-weight="700" text-anchor="start">Invités</text>
+<text x="926" y="608" class="m" font-size="12" font-weight="400" text-anchor="start">Internet seulement</text>
+<rect x="912" y="658" width="248" height="112" rx="12" class="periph" stroke-width="1.2"/>
+<text x="926" y="682" class="periph-t" font-size="14" font-weight="700" text-anchor="start">Énergie</text>
+<text x="926" y="702" class="m" font-size="12" font-weight="400" text-anchor="start">Onduleur piloté par NUT</text>
+<text x="926" y="718" class="m" font-size="12" font-weight="400" text-anchor="start">Arrêt propre sur batterie faible</text>
+<text x="926" y="734" class="m" font-size="12" font-weight="400" text-anchor="start">Chien de garde matériel</text>
+<path d="M 1030 258 L 1030 298" class="ln" stroke-width="3"/>
+<path d="M 1160 360 L 1182 360 L 1182 60 L 1162 60" class="ln" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<text x="1176" y="230" class="m" font-size="10.5" font-weight="600" text-anchor="middle" transform="rotate(-90 1176 230)" dy="-4">copie régulière</text>
+<path d="M 866 546 L 910 546" class="ln" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="895" y="540" class="m" font-size="10.5" font-weight="600" text-anchor="middle">HDMI</text>
+<path d="M 880 330 L 910 330" class="ln" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<text x="895" y="322" class="m" font-size="10" font-weight="600" text-anchor="middle">PBS</text>
+<rect x="40" y="800" width="1120" height="132" rx="12" class="data" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="60" y="828" class="data-t" font-size="16" font-weight="700" text-anchor="start">Serveur hors site</text>
+<rect x="210" y="814" width="52" height="18" rx="9" class="chip" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="236" y="827" class="m" font-size="10.5" font-weight="700" text-anchor="middle">prévu</text>
+<text x="60" y="850" class="m" font-size="12" font-weight="400" text-anchor="start">Dans un autre lieu · allumé en permanence · remplacera la sauvegarde opportuniste du poste d'administration</text>
+<text x="60" y="879" class="t" font-size="12" font-weight="600" text-anchor="start">Sauvegarde</text>
+<rect x="190" y="864" width="178" height="22" rx="11.0" class="chip" stroke-width="1"/>
+<text x="279.0" y="879.14" class="m" font-size="11.5" font-weight="500" text-anchor="middle">réception des sauvegardes</text>
+<rect x="375" y="864" width="132" height="22" rx="11.0" class="chip" stroke-width="1"/>
+<text x="441.0" y="879.14" class="m" font-size="11.5" font-weight="500" text-anchor="middle">redondance du site</text>
+<rect x="514" y="864" width="119" height="22" rx="11.0" class="chip" stroke-width="1"/>
+<text x="573.5" y="879.14" class="m" font-size="11.5" font-weight="500" text-anchor="middle">point de reprise</text>
+<rect x="640" y="864" width="197" height="22" rx="11.0" class="chip" stroke-width="1"/>
+<text x="738.5" y="879.14" class="m" font-size="11.5" font-weight="500" text-anchor="middle">copie déconnectée éventuelle</text>
+<text x="60" y="911" class="t" font-size="12" font-weight="600" text-anchor="start">Vidéosurveillance</text>
+<rect x="190" y="896" width="204" height="22" rx="11.0" class="chip" stroke-width="1"/>
+<text x="292.0" y="911.14" class="m" font-size="11.5" font-weight="500" text-anchor="middle">caméras dans leur propre zone</text>
+<rect x="401" y="896" width="152" height="22" rx="11.0" class="chip" stroke-width="1"/>
+<text x="477.0" y="911.14" class="m" font-size="11.5" font-weight="500" text-anchor="middle">sans accès à Internet</text>
+<rect x="560" y="896" width="242" height="22" rx="11.0" class="chip" stroke-width="1"/>
+<text x="681.0" y="911.14" class="m" font-size="11.5" font-weight="500" text-anchor="middle">images à distance par VPN seulement</text>
+<rect x="811" y="896" width="190" height="22" rx="11.0" class="chip" stroke-width="1"/>
+<text x="906.0" y="911.14" class="m" font-size="11.5" font-weight="500" text-anchor="middle">conservation limitée (RGPD)</text>
+<path d="M 1182 360 L 1182 846 L 1162 846" class="ln" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<text x="1176" y="760" class="m" font-size="10.5" font-weight="600" text-anchor="middle" transform="rotate(-90 1176 760)" dy="-4">sauvegardes (prévu)</text>
+<text x="56" y="964" class="m" font-size="11.5" font-weight="400" text-anchor="start">VM : tout ce qui reçoit du contenu non maîtrisé ou garde des secrets a son propre noyau. LXC non privilégiés pour le reste. Trait plein : réseau · pointillés : sauvegarde ou accès VPN.</text>
+</svg>

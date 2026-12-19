@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 214" width="1200" height="214" role="img" aria-labelledby="title desc">
+<title id="title">Avancement par étape</title>
+<desc id="desc">Étapes 0 à 5 terminées, 6, 7 et 9 en cours, 8 à venir.</desc>
+<style>
+  text{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif}
+  .bg{fill:#ffffff;stroke:#d0d7de}
+  .card{fill:#f6f8fa;stroke:#d0d7de}
+  .white{fill:#ffffff;stroke:#d0d7de}
+  .t{fill:#1f2328} .m{fill:#59636e}
+  .ln{stroke:#8c959f;fill:none} .lnf{fill:#8c959f}
+  .chip{fill:#ffffff;stroke:#d0d7de}
+  .ok{fill:#1a7f37} .wip{fill:#9a6700} .todo{fill:#8c959f}
+  .admin{fill:#ddf4ff;stroke:#54aeff} .admin-t{fill:#0550ae} .admin-s{stroke:#54aeff} .admin-f{fill:#54aeff} .sup{fill:#fbefff;stroke:#c297ff} .sup-t{fill:#6e40c9} .sup-s{stroke:#c297ff} .sup-f{fill:#c297ff} .data{fill:#dafbe1;stroke:#4ac26b} .data-t{fill:#116329} .data-s{stroke:#4ac26b} .data-f{fill:#4ac26b} .media{fill:#fff1e5;stroke:#fb8f44} .media-t{fill:#953800} .media-s{stroke:#fb8f44} .media-f{fill:#fb8f44} .seed{fill:#ffebe9;stroke:#ff8182} .seed-t{fill:#a40e26} .seed-s{stroke:#ff8182} .seed-f{fill:#ff8182} .periph{fill:#f6f8fa;stroke:#afb8c1} .periph-t{fill:#424a53} .periph-s{stroke:#afb8c1} .periph-f{fill:#afb8c1} .vpn{fill:#d8f6f3;stroke:#3fb9a8} .vpn-t{fill:#0b6157} .vpn-s{stroke:#3fb9a8} .vpn-f{fill:#3fb9a8} .fw{fill:#fff8c5;stroke:#d4a72c} .fw-t{fill:#7d4e00} .fw-s{stroke:#d4a72c} .fw-f{fill:#d4a72c}
+  @media (prefers-color-scheme: dark) {
+    .bg{fill:#0d1117;stroke:#30363d}
+    .card{fill:#161b22;stroke:#30363d}
+    .white{fill:#0d1117;stroke:#30363d}
+    .t{fill:#e6edf3} .m{fill:#9198a1}
+    .ln{stroke:#6e7681} .lnf{fill:#6e7681}
+    .chip{fill:#0d1117;stroke:#30363d}
+    .ok{fill:#3fb950} .wip{fill:#d29922} .todo{fill:#6e7681}
+    .admin{fill:#0c2d6b;stroke:#388bfd} .admin-t{fill:#79c0ff} .admin-s{stroke:#388bfd} .admin-f{fill:#388bfd} .sup{fill:#271052;stroke:#8957e5} .sup-t{fill:#d2a8ff} .sup-s{stroke:#8957e5} .sup-f{fill:#8957e5} .data{fill:#04260f;stroke:#2ea043} .data-t{fill:#7ee787} .data-s{stroke:#2ea043} .data-f{fill:#2ea043} .media{fill:#3d1300;stroke:#db6d28} .media-t{fill:#ffa657} .media-s{stroke:#db6d28} .media-f{fill:#db6d28} .seed{fill:#490202;stroke:#da3633} .seed-t{fill:#ff7b72} .seed-s{stroke:#da3633} .seed-f{fill:#da3633} .periph{fill:#21262d;stroke:#6e7681} .periph-t{fill:#c9d1d9} .periph-s{stroke:#6e7681} .periph-f{fill:#6e7681} .vpn{fill:#032a26;stroke:#2aa198} .vpn-t{fill:#7ee0d4} .vpn-s{stroke:#2aa198} .vpn-f{fill:#2aa198} .fw{fill:#2e2400;stroke:#bb8009} .fw-t{fill:#e3b341} .fw-s{stroke:#bb8009} .fw-f{fill:#bb8009}
+  }
+</style>
+<defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0 0 L10 5 L0 10 z" class="lnf"/></marker>
+</defs>
+<rect x="0.5" y="0.5" width="1199" height="213" rx="14" class="bg"/>
+<path d="M 70 78 L 1132 78" class="ln" stroke-width="3"/>
+<circle cx="70" cy="78" r="17" class="ok"/>
+<text x="70" y="83" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff">0</text>
+<text x="70" y="122" class="t" font-size="13" font-weight="700" text-anchor="middle">Préparation</text>
+<text x="70" y="140" class="m" font-size="11" font-weight="400" text-anchor="middle">Qualification</text>
+<text x="70" y="155" class="m" font-size="11" font-weight="400" text-anchor="middle">du matériel</text>
+<circle cx="188" cy="78" r="17" class="ok"/>
+<text x="188" y="83" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff">1</text>
+<text x="188" y="122" class="t" font-size="13" font-weight="700" text-anchor="middle">Réseau</text>
+<text x="188" y="140" class="m" font-size="11" font-weight="400" text-anchor="middle">VLAN, pare-feu,</text>
+<text x="188" y="155" class="m" font-size="11" font-weight="400" text-anchor="middle">VPN, DNS</text>
+<circle cx="306" cy="78" r="17" class="ok"/>
+<text x="306" y="83" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff">2</text>
+<text x="306" y="122" class="t" font-size="13" font-weight="700" text-anchor="middle">Hyperviseur</text>
+<text x="306" y="140" class="m" font-size="11" font-weight="400" text-anchor="middle">Proxmox,</text>
+<text x="306" y="155" class="m" font-size="11" font-weight="400" text-anchor="middle">OpenBao, PKI</text>
+<circle cx="424" cy="78" r="17" class="ok"/>
+<text x="424" y="83" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff">3</text>
+<text x="424" y="122" class="t" font-size="13" font-weight="700" text-anchor="middle">Sauvegardes</text>
+<text x="424" y="140" class="m" font-size="11" font-weight="400" text-anchor="middle">PBS, hors site,</text>
+<text x="424" y="155" class="m" font-size="11" font-weight="400" text-anchor="middle">restauration</text>
+<circle cx="542" cy="78" r="17" class="ok"/>
+<text x="542" y="83" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff">4</text>
+<text x="542" y="122" class="t" font-size="13" font-weight="700" text-anchor="middle">Stockage</text>
+<text x="542" y="140" class="m" font-size="11" font-weight="400" text-anchor="middle">NAS, Kerberos,</text>
+<text x="542" y="155" class="m" font-size="11" font-weight="400" text-anchor="middle">restic</text>
+<circle cx="660" cy="78" r="17" class="ok"/>
+<text x="660" y="83" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff">5</text>
+<text x="660" y="122" class="t" font-size="13" font-weight="700" text-anchor="middle">Supervision</text>
+<text x="660" y="140" class="m" font-size="11" font-weight="400" text-anchor="middle">Prometheus,</text>
+<text x="660" y="155" class="m" font-size="11" font-weight="400" text-anchor="middle">Wazuh, IDS</text>
+<circle cx="778" cy="78" r="17" class="wip"/>
+<text x="778" y="83" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff">6</text>
+<text x="778" y="122" class="t" font-size="13" font-weight="700" text-anchor="middle">Médias</text>
+<text x="778" y="140" class="m" font-size="11" font-weight="400" text-anchor="middle">Jellyfin, Kodi,</text>
+<text x="778" y="155" class="m" font-size="11" font-weight="400" text-anchor="middle">ingestion</text>
+<circle cx="896" cy="78" r="17" class="wip"/>
+<text x="896" y="83" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff">7</text>
+<text x="896" y="122" class="t" font-size="13" font-weight="700" text-anchor="middle">Postes</text>
+<text x="896" y="140" class="m" font-size="11" font-weight="400" text-anchor="middle">Clients, confiance,</text>
+<text x="896" y="155" class="m" font-size="11" font-weight="400" text-anchor="middle">sauvegarde</text>
+<circle cx="1014" cy="78" r="17" class="todo"/>
+<text x="1014" y="83" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff">8</text>
+<text x="1014" y="122" class="t" font-size="13" font-weight="700" text-anchor="middle">Recette</text>
+<text x="1014" y="140" class="m" font-size="11" font-weight="400" text-anchor="middle">Bout en bout,</text>
+<text x="1014" y="155" class="m" font-size="11" font-weight="400" text-anchor="middle">état validé étiqueté</text>
+<circle cx="1132" cy="78" r="17" class="wip"/>
+<text x="1132" y="83" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff">9</text>
+<text x="1132" y="122" class="t" font-size="13" font-weight="700" text-anchor="middle">Portabilité</text>
+<text x="1132" y="140" class="m" font-size="11" font-weight="400" text-anchor="middle">Documentation,</text>
+<text x="1132" y="155" class="m" font-size="11" font-weight="400" text-anchor="middle">redéploiement</text>
+<text x="40" y="32" class="t" font-size="13" font-weight="700" text-anchor="start">V2 · octobre → décembre 2026</text>
+<circle cx="760" cy="27" r="6" class="ok"/>
+<text x="772" y="31" class="m" font-size="12" font-weight="400" text-anchor="start">terminée</text>
+<circle cx="860" cy="27" r="6" class="wip"/>
+<text x="872" y="31" class="m" font-size="12" font-weight="400" text-anchor="start">en cours</text>
+<circle cx="960" cy="27" r="6" class="todo"/>
+<text x="972" y="31" class="m" font-size="12" font-weight="400" text-anchor="start">à venir</text>
+<text x="40" y="200" class="m" font-size="11.5" font-weight="400" text-anchor="start">Chaque étape a des critères de sortie vérifiables, validés avant de passer à la suivante.</text>
+</svg>

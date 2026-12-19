@@ -1,0 +1,157 @@
+---
+# Matrice de flux FICTIVE : source unique des règles du pare-feu ET des tests qui les vérifient.
+#
+# Refus par défaut : seules les entrées de « flows » deviennent des règles d'autorisation.
+# « blocks » : blocages explicites, évalués avant les autorisations et journalisés.
+# « denied » : ne crée aucune règle ; ce sont des tests négatifs explicites, tirés de la politique de sécurité.
+#
+# Noms utilisables dans from / to :
+#   zone (Admin, NAS…) · rôle d'hôte (nas, kdc…) · alias déclaré ci-dessous
+#   all (dans from) : toutes les zones · self : le pare-feu · internet : tout sauf PrivateNetworks
+#   any (dans to, blocages seulement)
+
+aliases:
+  PrivateNetworks:
+    type: network
+    description: Plages privées (RFC 1918) ; « internet » = tout sauf elles
+    content: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16]
+  PackageMirrors:
+    type: host
+    description: Dépôts de paquets (mises à jour)
+    content: [deb.debian.org, security.debian.org]
+  MetadataSources:
+    type: host
+    description: Sources de métadonnées des médias
+    content: [metadata.example.org]
+  TunnelEndpoint:
+    type: host
+    description: Point d'entrée du tunnel chiffré sortant (vide = la règle existe mais ne laisse rien passer)
+    content: []
+
+flows:
+  # --- Services du pare-feu
+  - id: admin-firewall-mgmt
+    description: Interface web et SSH du pare-feu, depuis Admin seulement
+    from: Admin
+    to: self
+    proto: tcp
+    ports: [443, 22]
+
+  - id: all-dns
+    description: Résolveur DNS interne (seul DNS autorisé)
+    from: all
+    to: self
+    proto: tcp/udp
+    ports: [53]
+
+  - id: all-ntp
+    description: Heure depuis le pare-feu (Kerberos exige une horloge synchronisée)
+    from: all
+    to: self
+    proto: udp
+    ports: [123]
+
+  # --- Administration
+  - id: admin-ssh-servers
+    description: Administration SSH des serveurs
+    from: Admin
+    to: [Supervision, NAS, Media, Ingest]
+    proto: tcp
+    ports: [22]
+
+  - id: admin-dashboards
+    description: Tableaux de bord de la supervision
+    from: Admin
+    to: monitoring
+    proto: tcp
+    ports: [443]
+
+  - id: admin-internet
+    description: Navigation du poste d'administration
+    from: Admin
+    to: internet
+    proto: tcp
+    ports: [80, 443]
+
+  # --- Supervision : les agents poussent, la supervision n'ouvre aucune connexion
+  - id: agents-push
+    description: Métriques et journaux poussés par les agents
+    from: [Admin, NAS, Media, Ingest]
+    to: monitoring
+    proto: tcp
+    ports: [443]
+
+  # --- Stockage
+  - id: kerberos-tickets
+    description: Tickets Kerberos des clients NFS (NFSv4 sec=krb5p)
+    from: [Admin, Ingest]
+    to: kdc
+    proto: tcp/udp
+    ports: [88]
+
+  - id: hypervisor-nfs-read
+    description: Bibliothèque montée en lecture seule par l'hyperviseur, puis partagée aux lecteurs
+    from: Admin
+    to: nas
+    proto: tcp
+    ports: [2049]
+
+  - id: ingest-nfs-write
+    description: Écriture de la zone d'ingestion sur le NAS (seul écrivain)
+    from: Ingest
+    to: nas
+    proto: tcp
+    ports: [2049]
+
+  # --- Médias
+  - id: media-metadata
+    description: Métadonnées (affiches, résumés)
+    from: Media
+    to: MetadataSources
+    proto: tcp
+    ports: [443]
+
+  - id: media-requests
+    description: Demandes de contenu transmises à la zone d'ingestion
+    from: media_server
+    to: ingest
+    proto: tcp
+    ports: [443]
+    phase: 2          # posée seulement quand la VM d'ingestion existe
+
+  - id: ingest-tunnel-out
+    description: Tunnel chiffré sortant de la zone d'ingestion (rien d'autre ne sort)
+    from: Ingest
+    to: TunnelEndpoint
+    proto: udp
+    ports: [51820]
+
+  # --- Mises à jour : chaque serveur n'atteint que ses dépôts
+  - id: servers-updates
+    description: Mises à jour des paquets
+    from: [Supervision, NAS, Media, Ingest]
+    to: PackageMirrors
+    proto: tcp
+    ports: [443]
+
+  # --- Invités : Internet, rien d'interne
+  - id: guest-internet
+    description: Accès Internet des appareils invités
+    from: Guest
+    to: internet
+    proto: tcp
+    ports: [80, 443]
+
+blocks:
+  - id: block-dns-over-tls
+    description: DNS chiffré vers l'extérieur (contournerait le résolveur filtré)
+    from: all
+    to: any
+    proto: tcp
+    ports: [853]
+
+denied:
+  - {from: Supervision, to: Admin, description: Une supervision compromise ne donne aucune prise sur l'administration}
+  - {from: Ingest, to: Admin, description: La zone la plus exposée n'atteint pas l'administration}
+  - {from: Guest, to: [Admin, NAS], description: Un invité ne voit rien d'interne}
+  - {from: Media, to: nas, ports: [2049], description: Les lecteurs n'ont aucun accès direct au NAS}

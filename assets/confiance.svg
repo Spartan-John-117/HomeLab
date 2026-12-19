@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 430" width="1000" height="430" role="img" aria-labelledby="title desc">
+<title id="title">Secrets, PKI et reprise</title>
+<desc id="desc">Racine hors ligne, autorité intermédiaire dans OpenBao, certificats de service ; clé du coffre partagée en trois parts (seuil 2) réparties en trois lieux ; trousseau d'urgence indépendant de l'infrastructure.</desc>
+<style>
+  text{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif}
+  .bg{fill:#ffffff;stroke:#d0d7de}
+  .card{fill:#f6f8fa;stroke:#d0d7de}
+  .white{fill:#ffffff;stroke:#d0d7de}
+  .t{fill:#1f2328} .m{fill:#59636e}
+  .ln{stroke:#8c959f;fill:none} .lnf{fill:#8c959f}
+  .chip{fill:#ffffff;stroke:#d0d7de}
+  .ok{fill:#1a7f37} .wip{fill:#9a6700} .todo{fill:#8c959f}
+  .admin{fill:#ddf4ff;stroke:#54aeff} .admin-t{fill:#0550ae} .admin-s{stroke:#54aeff} .admin-f{fill:#54aeff} .sup{fill:#fbefff;stroke:#c297ff} .sup-t{fill:#6e40c9} .sup-s{stroke:#c297ff} .sup-f{fill:#c297ff} .data{fill:#dafbe1;stroke:#4ac26b} .data-t{fill:#116329} .data-s{stroke:#4ac26b} .data-f{fill:#4ac26b} .media{fill:#fff1e5;stroke:#fb8f44} .media-t{fill:#953800} .media-s{stroke:#fb8f44} .media-f{fill:#fb8f44} .seed{fill:#ffebe9;stroke:#ff8182} .seed-t{fill:#a40e26} .seed-s{stroke:#ff8182} .seed-f{fill:#ff8182} .periph{fill:#f6f8fa;stroke:#afb8c1} .periph-t{fill:#424a53} .periph-s{stroke:#afb8c1} .periph-f{fill:#afb8c1} .vpn{fill:#d8f6f3;stroke:#3fb9a8} .vpn-t{fill:#0b6157} .vpn-s{stroke:#3fb9a8} .vpn-f{fill:#3fb9a8} .fw{fill:#fff8c5;stroke:#d4a72c} .fw-t{fill:#7d4e00} .fw-s{stroke:#d4a72c} .fw-f{fill:#d4a72c}
+  @media (prefers-color-scheme: dark) {
+    .bg{fill:#0d1117;stroke:#30363d}
+    .card{fill:#161b22;stroke:#30363d}
+    .white{fill:#0d1117;stroke:#30363d}
+    .t{fill:#e6edf3} .m{fill:#9198a1}
+    .ln{stroke:#6e7681} .lnf{fill:#6e7681}
+    .chip{fill:#0d1117;stroke:#30363d}
+    .ok{fill:#3fb950} .wip{fill:#d29922} .todo{fill:#6e7681}
+    .admin{fill:#0c2d6b;stroke:#388bfd} .admin-t{fill:#79c0ff} .admin-s{stroke:#388bfd} .admin-f{fill:#388bfd} .sup{fill:#271052;stroke:#8957e5} .sup-t{fill:#d2a8ff} .sup-s{stroke:#8957e5} .sup-f{fill:#8957e5} .data{fill:#04260f;stroke:#2ea043} .data-t{fill:#7ee787} .data-s{stroke:#2ea043} .data-f{fill:#2ea043} .media{fill:#3d1300;stroke:#db6d28} .media-t{fill:#ffa657} .media-s{stroke:#db6d28} .media-f{fill:#db6d28} .seed{fill:#490202;stroke:#da3633} .seed-t{fill:#ff7b72} .seed-s{stroke:#da3633} .seed-f{fill:#da3633} .periph{fill:#21262d;stroke:#6e7681} .periph-t{fill:#c9d1d9} .periph-s{stroke:#6e7681} .periph-f{fill:#6e7681} .vpn{fill:#032a26;stroke:#2aa198} .vpn-t{fill:#7ee0d4} .vpn-s{stroke:#2aa198} .vpn-f{fill:#2aa198} .fw{fill:#2e2400;stroke:#bb8009} .fw-t{fill:#e3b341} .fw-s{stroke:#bb8009} .fw-f{fill:#bb8009}
+  }
+</style>
+<defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0 0 L10 5 L0 10 z" class="lnf"/></marker>
+</defs>
+<rect x="0.5" y="0.5" width="999" height="429" rx="14" class="bg"/>
+<text x="30" y="40" class="t" font-size="15" font-weight="700" text-anchor="start">Chaîne de certification</text>
+<rect x="30" y="56" width="280" height="70" rx="12" class="fw" stroke-width="1.2"/>
+<text x="46" y="82" class="fw-t" font-size="14" font-weight="700" text-anchor="start">Autorité racine</text>
+<text x="46" y="102" class="m" font-size="12" font-weight="400" text-anchor="start">générée hors ligne · longue durée</text>
+<text x="46" y="117" class="m" font-size="12" font-weight="400" text-anchor="start">copie dans le trousseau d'urgence</text>
+<rect x="30" y="156" width="280" height="70" rx="12" class="admin" stroke-width="1.2"/>
+<text x="46" y="182" class="admin-t" font-size="14" font-weight="700" text-anchor="start">Autorité intermédiaire</text>
+<text x="46" y="202" class="m" font-size="12" font-weight="400" text-anchor="start">dans OpenBao · signe les certificats</text>
+<text x="46" y="217" class="m" font-size="12" font-weight="400" text-anchor="start">émission poussée par Ansible</text>
+<rect x="30" y="256" width="280" height="70" rx="12" class="data" stroke-width="1.2"/>
+<text x="46" y="282" class="data-t" font-size="14" font-weight="700" text-anchor="start">Certificats de service</text>
+<text x="46" y="302" class="m" font-size="12" font-weight="400" text-anchor="start">renouvelés à mi-vie</text>
+<text x="46" y="317" class="m" font-size="12" font-weight="400" text-anchor="start">tiennent une absence, coffre scellé</text>
+<path d="M 170 126 L 170 154" class="ln" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M 170 226 L 170 254" class="ln" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="30" y="344" width="280" height="62" rx="12" class="media" stroke-width="1.2"/>
+<text x="46" y="370" class="media-t" font-size="14" font-weight="700" text-anchor="start">Services publics</text>
+<text x="46" y="390" class="m" font-size="12" font-weight="400" text-anchor="start">Let's Encrypt (challenge DNS)</text>
+<text x="360" y="40" class="t" font-size="15" font-weight="700" text-anchor="start">Clé du coffre : Shamir, 2 parts sur 3</text>
+<rect x="360" y="56" width="290" height="90" rx="12" class="admin" stroke-width="1.2"/>
+<text x="505" y="86" class="admin-t" font-size="15" font-weight="700" text-anchor="middle">OpenBao scellé</text>
+<text x="505" y="106" class="m" font-size="12" font-weight="400" text-anchor="middle">jeton racine révoqué après amorçage</text>
+<text x="505" y="122" class="m" font-size="12" font-weight="400" text-anchor="middle">régénération = 2 parts + alerte</text>
+<rect x="360" y="186" width="290" height="58" rx="10" class="periph" stroke-width="1.2"/>
+<text x="378" y="210" class="t" font-size="13" font-weight="700" text-anchor="start">Part 1</text>
+<text x="378" y="229" class="m" font-size="12" font-weight="400" text-anchor="start">lieu A</text>
+<path d="M 650 215 L 676 215 L 676 101 L 652 101" class="ln" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#a)"/>
+<rect x="360" y="260" width="290" height="58" rx="10" class="periph" stroke-width="1.2"/>
+<text x="378" y="284" class="t" font-size="13" font-weight="700" text-anchor="start">Part 2</text>
+<text x="378" y="303" class="m" font-size="12" font-weight="400" text-anchor="start">lieu B</text>
+<path d="M 650 289 L 676 289 L 676 101 L 652 101" class="ln" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#a)"/>
+<rect x="360" y="334" width="290" height="58" rx="10" class="periph" stroke-width="1.2"/>
+<text x="378" y="358" class="t" font-size="13" font-weight="700" text-anchor="start">Part 3</text>
+<text x="378" y="377" class="m" font-size="12" font-weight="400" text-anchor="start">lieu C</text>
+<path d="M 650 363 L 676 363 L 676 101 L 652 101" class="ln" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#a)"/>
+<text x="360" y="418" class="m" font-size="11.5" font-weight="400" text-anchor="start">Aucun lieu n'en détient 2 ; la perte d'un lieu en laisse 2.</text>
+<text x="720" y="40" class="t" font-size="15" font-weight="700" text-anchor="start">Règle de reprise</text>
+<rect x="720" y="56" width="250" height="132" rx="12" class="seed" stroke-width="1.2"/>
+<text x="736" y="84" class="seed-t" font-size="14" font-weight="700" text-anchor="start">Aucun secret de reprise</text>
+<text x="736" y="102" class="seed-t" font-size="14" font-weight="700" text-anchor="start">ne dépend de l'infrastructure</text>
+<text x="736" y="120" class="seed-t" font-size="14" font-weight="700" text-anchor="start">qu'il sert à rouvrir.</text>
+<text x="736" y="146" class="m" font-size="12" font-weight="400" text-anchor="start">Trousseau : deux formes, deux lieux</text>
+<text x="736" y="163" class="m" font-size="12" font-weight="400" text-anchor="start">Kit hors ligne : images + dépôt</text>
+<rect x="720" y="206" width="250" height="112" rx="12" class="vpn" stroke-width="1.2"/>
+<text x="736" y="232" class="vpn-t" font-size="14" font-weight="700" text-anchor="start">Accès matériels</text>
+<text x="736" y="252" class="m" font-size="12" font-weight="400" text-anchor="start">2 clés FIDO2 identiques,</text>
+<text x="736" y="268" class="m" font-size="12" font-weight="400" text-anchor="start">conservées en deux lieux</text>
+<text x="736" y="284" class="m" font-size="12" font-weight="400" text-anchor="start">SSH ed25519-sk résidentes</text>
+<text x="736" y="300" class="m" font-size="12" font-weight="400" text-anchor="start">WebAuthn, TOTP, PIN</text>
+<rect x="720" y="336" width="250" height="70" rx="12" class="periph" stroke-width="1.2"/>
+<text x="736" y="362" class="t" font-size="14" font-weight="700" text-anchor="start">Procédures testées</text>
+<text x="736" y="382" class="m" font-size="12" font-weight="400" text-anchor="start">descellement, accès de secours,</text>
+<text x="736" y="397" class="m" font-size="12" font-weight="400" text-anchor="start">reconstruction depuis le kit</text>
+</svg>
