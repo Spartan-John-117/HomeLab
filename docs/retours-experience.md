@@ -14,6 +14,7 @@ Problèmes rencontrés pendant la construction, avec leur cause et leur correcti
 | Détection | [Alerte critique à l'arrêt de Kodi](#alerte-critique-à-larrêt-de-kodi) |
 | Détection | [Règle Wazuh déclenchée par une commande Ansible](#règle-wazuh-déclenchée-par-une-commande-ansible) |
 | Durcissement | [Durcissement CIS des VM](#durcissement-cis-des-vm) |
+| Durcissement | [Noyau de la distribution et vulnérabilités](#noyau-de-la-distribution-et-vulnérabilités) |
 | Systèmes | [Noms de périphériques instables](#noms-de-périphériques-instables) |
 
 ---
@@ -96,6 +97,12 @@ Des lignes d'exemple collées dans une commande Ansible avaient été enregistr�
 Le module SCA de Wazuh donnait aux VM un score faible par rapport au référentiel CIS pour Debian. La plupart des contrôles en échec étaient communs à toutes les machines : c'étaient des défauts du gabarit de construction.
 
 Les corrections ont été appliquées au rôle de base, testées sur la machine la moins critique, puis généralisées après avoir vérifié que tout restait pilotable et relancé l'analyse. Le score des VM a nettement progressé, celui des conteneurs aussi. Les écarts restants ont une raison écrite ; par exemple, un conteneur non privilégié ne peut pas gérer l'audit du noyau, l'heure ni le chargeur de démarrage.
+
+## Noyau de la distribution et vulnérabilités
+
+Le détecteur de vulnérabilités de Wazuh signalait plusieurs centaines de failles par VM, toutes à jour pourtant. Près de neuf sur dix venaient d'un seul paquet : le noyau de la distribution stable, dont les correctifs ne sont publiés que dans les versions de développement.
+
+Les VM utilisent maintenant le noyau des rétroportages, choisi pour ce seul paquet. Le rôle de base l'installe, autorise sa mise à jour automatique, ne garde que le noyau en cours et le précédent, et signale le redémarrage nécessaire. Essayé d'abord sur une seule machine (services, authentification, audit et supervision vérifiés), puis généralisé. Après redémarrage, le nombre de failles distinctes par VM est passé de près de 400 à une cinquantaine. Le gain est réel, mais il oblige à suivre un noyau plus récent que celui de la distribution stable.
 
 ## Noms de périphériques instables
 

@@ -47,7 +47,11 @@ Chaque service est derrière un reverse proxy Traefik, configuré par fichiers s
 
 ## Recette
 
-La recette médias vérifie, dans cet ordre : la sortie HDMI, le transcodage matériel, les comptes, la connexion rapide depuis un téléviseur, une demande complète (demande dans Seerr, récupération, import par lien physique, apparition dans Jellyfin) et la coupure automatique du tunnel.
+La recette médias vérifie, dans cet ordre : la sortie HDMI, le transcodage matériel, les comptes, la connexion rapide depuis un téléviseur, une demande complète (demande dans Seerr, récupération, import par lien physique, apparition dans Jellyfin) et la coupure automatique du tunnel. Elle est terminée : la lecture simultanée sur le vidéoprojecteur et à distance avec transcodage, les demandes de contenu de bout en bout et la coupure du tunnel ont été validées.
+
+Les sources de contenu sont volontairement peu nombreuses : un indexeur privé principal, complété par des indexeurs publics à faible priorité. Une médiathèque musicale, montée en lecture seule comme les autres, est servie sans passer par un fournisseur de métadonnées sur Internet.
+
+Des métriques propres aux médias (état du tunnel, applications d'ingestion, téléchargements en erreur, transcodages en cours) alimentent un tableau de bord et des alertes ([supervision](supervision-et-detection.md#tableaux-de-bord)).
 
 ---
 

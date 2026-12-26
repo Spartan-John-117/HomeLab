@@ -8,7 +8,7 @@ A personal infrastructure: segmented network, encrypted hypervisor, secrets vaul
   <img src="assets/architecture.svg" alt="Architecture: OPNsense firewall, 802.1Q switch, Proxmox server split into trust zones, admin workstation, external copies, planned off-site server" width="100%">
 </p>
 
-The homelab has existed since January 2025. The current version, V2, was rebuilt from scratch in October 2026; in seven weeks it has reached 47 Ansible roles and a little over 160 commits. Several hundred flow tests check the firewall rules.
+The homelab has existed since January 2025. The current version, V2, was rebuilt from scratch in October 2026; in ten weeks it has reached 48 Ansible roles and a little over 170 commits. Several hundred flow tests check the firewall rules.
 
 ## Main technical choices
 
@@ -25,14 +25,14 @@ The homelab has existed since January 2025. The current version, V2, was rebuilt
 | --- | --- |
 | Network security | OPNsense, 802.1Q VLANs, WireGuard, Unbound, Suricata |
 | Systems and virtualization | Proxmox VE, ZFS native encryption, Debian built with debootstrap, unprivileged LXC with a shared GPU |
-| Infrastructure as Code | Ansible (47 idempotent roles, custom filter and plugins), pytest, libvirt test bench |
+| Infrastructure as Code | Ansible (48 idempotent roles, custom filter and plugins), pytest, libvirt test bench |
 | Secrets and identity | OpenBao (KV, PKI, AppRole, Shamir), MIT Kerberos, FIDO2 (`ed25519-sk`, WebAuthn) |
 | Storage and backup | NFSv4 krb5p, mergerfs on btrfs, Proxmox Backup Server, append-only restic |
 | Observability and detection | Grafana Alloy, Prometheus, Loki, Alertmanager, Grafana, ntfy, Wazuh |
 
 ## Status
 
-Network, hypervisor, backups, storage and monitoring are in service. Media services are in acceptance testing, client workstations are being set up. The end-to-end acceptance test comes next. Planned: an always-on off-site backup server that will also host video surveillance.
+Network, hypervisor, backups, storage, monitoring and media services are in service and validated. Client workstations are being set up, pending test hardware. The end-to-end acceptance test comes next. Planned: an always-on off-site backup server that will also host video surveillance.
 
 ## About this repository
 

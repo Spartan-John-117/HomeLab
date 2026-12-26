@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 214" width="1200" height="214" role="img" aria-labelledby="title desc">
 <title id="title">Avancement par étape</title>
-<desc id="desc">Étapes 0 à 5 terminées, 6, 7 et 9 en cours, 8 à venir.</desc>
+<desc id="desc">Étapes 0 à 6 terminées, 7 et 9 en cours, 8 à venir.</desc>
 <style>
   text{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif}
   .bg{fill:#ffffff;stroke:#d0d7de}
@@ -58,7 +58,7 @@
 <text x="660" y="122" class="t" font-size="13" font-weight="700" text-anchor="middle">Supervision</text>
 <text x="660" y="140" class="m" font-size="11" font-weight="400" text-anchor="middle">Prometheus,</text>
 <text x="660" y="155" class="m" font-size="11" font-weight="400" text-anchor="middle">Wazuh, IDS</text>
-<circle cx="778" cy="78" r="17" class="wip"/>
+<circle cx="778" cy="78" r="17" class="ok"/>
 <text x="778" y="83" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff">6</text>
 <text x="778" y="122" class="t" font-size="13" font-weight="700" text-anchor="middle">Médias</text>
 <text x="778" y="140" class="m" font-size="11" font-weight="400" text-anchor="middle">Jellyfin, Kodi,</text>

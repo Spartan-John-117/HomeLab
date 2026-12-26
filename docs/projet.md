@@ -2,7 +2,7 @@
 
 Une infrastructure domestique sécurisée, entièrement décrite en code, supervisée, sauvegardée, et qu'on peut reconstruire à partir du dépôt seul. Chaque étape est d'abord conçue par écrit, puis automatisée, puis validée par des critères de sortie mesurables.
 
-La V1 du homelab a démarré en janvier 2025. La V2, reprise de zéro, a commencé en octobre 2026 : un peu plus de 160 commits en sept semaines, six étapes sur dix terminées.
+La V1 du homelab a démarré en janvier 2025. La V2, reprise de zéro, a commencé en octobre 2026 : un peu plus de 170 commits en dix semaines, sept étapes sur dix terminées.
 
 ## Objectifs
 
@@ -34,7 +34,7 @@ La V1 du homelab a démarré en janvier 2025. La V2, reprise de zéro, a commenc
 
 ## Étapes
 
-<p align="center"><img src="../assets/phases.svg" alt="Avancement : étapes 0 à 5 terminées ; 6, 7 et 9 en cours ; 8 à venir" width="100%"></p>
+<p align="center"><img src="../assets/phases.svg" alt="Avancement : étapes 0 à 6 terminées ; 7 et 9 en cours ; 8 à venir" width="100%"></p>
 
 Ce sont les étapes de la V2. Le réseau vient en premier, puisque tout en dépend. Les sauvegardes existent avant la première machine, la supervision avant les services.
 
@@ -46,8 +46,8 @@ Ce sont les étapes de la V2. Le réseau vient en premier, puisque tout en dépe
 | 3. Sauvegardes | Proxmox Backup Server, copie hors site chiffrée, restauration testée | Terminée |
 | 4. Stockage | NAS en VM, mergerfs sur btrfs, NFSv4 avec Kerberos, sauvegarde des appareils tiers | Terminée |
 | 5. Supervision et sécurité | Prometheus, Loki, Grafana, Alertmanager, ntfy, Wazuh, Suricata | Validée |
-| 6. Services médias | Jellyfin, Seerr, Kodi, ingestion, reverse proxy et TLS | En recette |
-| 7. Postes clients | Poste d'administration, poste secondaire, confiance dans l'autorité interne | Partielle |
+| 6. Services médias | Jellyfin, Seerr, Kodi, ingestion, reverse proxy et TLS | Validée |
+| 7. Postes clients | Poste d'administration, poste secondaire, confiance dans l'autorité interne | Partielle, en attente de matériel de test |
 | 8. Recette finale | Recette de bout en bout, état validé étiqueté dans Git | À venir |
 | 9. Documentation et portabilité | Documentation publiable (ce dépôt), redéploiement complet sur un matériel vierge | En cours |
 

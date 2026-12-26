@@ -18,7 +18,7 @@ Infrastructure personnelle : réseau segmenté, hyperviseur chiffré, coffre de 
   <img src="assets/architecture.svg" alt="Architecture : pare-feu OPNsense, switch 802.1Q, serveur Proxmox découpé en zones de confiance, poste d'administration, copies externes, serveur hors site prévu" width="100%">
 </p>
 
-Le homelab existe depuis janvier 2025. La version actuelle, la V2, est repartie de zéro en octobre 2026 ; en sept semaines, elle compte 47 rôles Ansible et un peu plus de 160 commits. Plusieurs centaines de tests de flux vérifient les règles du pare-feu.
+Le homelab existe depuis janvier 2025. La version actuelle, la V2, est repartie de zéro en octobre 2026 ; en dix semaines, elle compte 48 rôles Ansible et un peu plus de 170 commits. Plusieurs centaines de tests de flux vérifient les règles du pare-feu.
 
 ## Principaux choix techniques
 
@@ -35,7 +35,7 @@ Le homelab existe depuis janvier 2025. La version actuelle, la V2, est repartie 
 | --- | --- | --- |
 | Réseau et sécurité | Zones de confiance en refus par défaut vérifié par des tests, VPN avec une portée par appareil appliquée par le pare-feu, DNS imposé et filtré, détection d'intrusion, audit du pare-feu | OPNsense, VLAN 802.1Q, WireGuard, Unbound, Suricata |
 | Systèmes et virtualisation | Hyperviseur chiffré déverrouillable à distance, VM construites depuis des paquets signés, conteneurs non privilégiés avec GPU partagé, qualification du matériel | Proxmox VE, ZFS, Debian, LXC |
-| Infrastructure as Code | 47 rôles idempotents, rôles communs à la production et au banc d'essai, extensions écrites en Python (filtre, plugins de connexion et de lecture de secrets) | Ansible, pytest, libvirt |
+| Infrastructure as Code | 48 rôles idempotents, rôles communs à la production et au banc d'essai, extensions écrites en Python (filtre, plugins de connexion et de lecture de secrets) | Ansible, pytest, libvirt |
 | Secrets et identités | Coffre de secrets, PKI à deux niveaux avec renouvellement automatique, Kerberos, clés matérielles pour tous les accès d'administration | OpenBao, MIT Kerberos, FIDO2, WebAuthn |
 | Stockage et sauvegarde | Partage de fichiers chiffré et authentifié, sauvegardes chiffrées côté client, copie hors site, réception en ajout seulement, restauration testée | NFSv4, mergerfs, btrfs, Proxmox Backup Server, restic |
 | Observabilité et détection | Métriques, journaux et alertes jusqu'au téléphone, règles de détection écrites et testées, conformité CIS | Prometheus, Loki, Grafana, Alertmanager, ntfy, Wazuh |
@@ -64,10 +64,10 @@ Tout est dans [docs/](docs/README.md). [Le projet](docs/projet.md) et [Architect
 ## Avancement
 
 <p align="center">
-  <img src="assets/phases.svg" alt="Étapes 0 à 5 terminées ; 6, 7 et 9 en cours ; 8 à venir" width="100%">
+  <img src="assets/phases.svg" alt="Étapes 0 à 6 terminées ; 7 et 9 en cours ; 8 à venir" width="100%">
 </p>
 
-Réseau, hyperviseur, sauvegardes, stockage et supervision sont en service. Les services médias sont en recette, les postes clients en cours de configuration. Reste la recette finale de l'ensemble.
+Réseau, hyperviseur, sauvegardes, stockage, supervision et services médias sont en service et validés. Les postes clients sont en cours de configuration, en attendant du matériel de test. Reste la recette finale de l'ensemble.
 
 ## À propos de ce dépôt
 
